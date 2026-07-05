@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory &mdash; Stock &amp; Orders for Shops</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#c2691b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Inventory" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ========== AUTH SCREEN ========== -->
+  <div id="auth-screen" class="auth-wrap">
+    <div class="auth-aside">
+      <div class="aside-inner">
+        <span class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+            <g><path d="M60 12 L75 20.5 L75 37.5 L60 46 L45 37.5 L45 20.5 Z"/><path d="M45 20.5 L60 29 L75 20.5"/><path d="M60 29 L60 46"/></g>
+            <g><path d="M45 37.5 L60 46 L60 63 L45 71.5 L30 63 L30 46 Z"/><path d="M30 46 L45 54.5 L60 46"/><path d="M45 54.5 L45 71.5"/></g>
+            <g><path d="M75 37.5 L90 46 L90 63 L75 71.5 L60 63 L60 46 Z"/><path d="M60 46 L75 54.5 L90 46"/><path d="M75 54.5 L75 71.5"/></g>
+            <g><path d="M30 63 L45 71.5 L45 88.5 L30 97 L15 88.5 L15 71.5 Z"/><path d="M15 71.5 L30 80 L45 71.5"/><path d="M30 80 L30 97"/></g>
+            <g><path d="M60 63 L75 71.5 L75 88.5 L60 97 L45 88.5 L45 71.5 Z"/><path d="M45 71.5 L60 80 L75 71.5"/><path d="M60 80 L60 97"/></g>
+            <g stroke-width="2.4"><path d="M63.5 82 L71.5 77.4 L71.5 89.9 L63.5 94.5 Z"/><path d="M63.5 86.2 L71.5 81.6 M63.5 90.4 L71.5 85.8"/><path d="M66.2 80.4 L66.2 92.9 M68.8 78.9 L68.8 91.4"/></g>
+            <g><path d="M90 63 L105 71.5 L105 88.5 L90 97 L75 88.5 L75 71.5 Z"/><path d="M75 71.5 L90 80 L105 71.5"/><path d="M90 80 L90 97"/></g>
+          </svg>
+        </span>
+        <h1>Inventory</h1>
+        <p class="aside-tag">The little ledger that keeps your shop in order.</p>
+        <ul class="aside-points">
+          <li>Know what&rsquo;s running low before it runs out</li>
+          <li>See what sells, and what just sits on the shelf</li>
+          <li>Ring up a customer order in two taps</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="tabs">
+          <button id="tab-login" class="tab active" onclick="showTab('login')">Sign in</button>
+          <button id="tab-register" class="tab" onclick="showTab('register')">Open a shop</button>
+        </div>
+
+        <div id="login-form" class="form-block">
+          <label>Username</label>
+          <input id="login-username" type="text" placeholder="your username" />
+          <label>Password</label>
+          <input id="login-password" type="password" placeholder="your password" />
+          <button class="btn-primary" onclick="login()">Sign in</button>
+          <p id="login-msg" class="msg"></p>
+        </div>
+
+        <div id="register-form" class="form-block hidden">
+          <label>Shop name</label>
+          <input id="reg-shop" type="text" placeholder="e.g. Sharma General Store" />
+          <label>Your name</label>
+          <input id="reg-owner" type="text" placeholder="owner name" />
+          <label>Username</label>
+          <input id="reg-username" type="text" placeholder="choose a username" />
+          <label>Password</label>
+          <input id="reg-password" type="password" placeholder="choose a password" />
+          <button class="btn-primary" onclick="register()">Open my shop</button>
+          <p id="reg-msg" class="msg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP ========== -->
+  <div id="app-screen" class="hidden">
+    <div class="layout">
+      <!-- Left sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+              <g><path d="M60 12 L75 20.5 L75 37.5 L60 46 L45 37.5 L45 20.5 Z"/><path d="M45 20.5 L60 29 L75 20.5"/><path d="M60 29 L60 46"/></g>
+              <g><path d="M45 37.5 L60 46 L60 63 L45 71.5 L30 63 L30 46 Z"/><path d="M30 46 L45 54.5 L60 46"/><path d="M45 54.5 L45 71.5"/></g>
+              <g><path d="M75 37.5 L90 46 L90 63 L75 71.5 L60 63 L60 46 Z"/><path d="M60 46 L75 54.5 L90 46"/><path d="M75 54.5 L75 71.5"/></g>
+              <g><path d="M30 63 L45 71.5 L45 88.5 L30 97 L15 88.5 L15 71.5 Z"/><path d="M15 71.5 L30 80 L45 71.5"/><path d="M30 80 L30 97"/></g>
+              <g><path d="M60 63 L75 71.5 L75 88.5 L60 97 L45 88.5 L45 71.5 Z"/><path d="M45 71.5 L60 80 L75 71.5"/><path d="M60 80 L60 97"/></g>
+              <g stroke-width="2.4"><path d="M63.5 82 L71.5 77.4 L71.5 89.9 L63.5 94.5 Z"/><path d="M63.5 86.2 L71.5 81.6 M63.5 90.4 L71.5 85.8"/><path d="M66.2 80.4 L66.2 92.9 M68.8 78.9 L68.8 91.4"/></g>
+              <g><path d="M90 63 L105 71.5 L105 88.5 L90 97 L75 88.5 L75 71.5 Z"/><path d="M75 71.5 L90 80 L105 71.5"/><path d="M90 80 L90 97"/></g>
+            </svg>
+          </span>
+          <span class="brand-name">Inventory</span>
+          <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close menu">✕</button>
+        </div>
+
+        <button class="order-cta" onclick="openOrder()">
+          <span class="cta-plus">+</span> New Order
+        </button>
+
+        <nav class="side-nav">
+          <button class="side-link active" data-view="dashboard" onclick="switchView('dashboard')">
+            <span class="side-ic" aria-hidden="true">▦</span> Overview
+          </button>
+          <button class="side-link" data-view="products" onclick="switchView('products')">
+            <span class="side-ic" aria-hidden="true">▥</span> Stock
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Mobile backdrop -->
+      <div class="sidebar-backdrop hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+      <!-- Main column -->
+      <div class="main-col">
+        <header class="topbar">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+          <span class="topbar-spacer"></span>
+
+          <div class="profile" id="profile">
+            <button class="profile-btn icon-only" onclick="toggleProfile(event)" aria-label="Shop profile and settings" data-tip="Shop profile & settings">
+              <span id="avatar" class="avatar">🔔</span>
+            </button>
+
+            <div class="profile-menu hidden" id="profile-menu">
+              <div class="menu-head">
+                <span id="menu-avatar" class="avatar lg">🔔</span>
+                <div>
+                  <strong id="menu-shop">My Shop</strong>
+                  <span class="menu-sub" id="menu-owner"></span>
+                </div>
+              </div>
+              <button class="menu-item" onclick="openSettings()">
+                <span class="mi-ic">🎨</span> Edit logo &amp; shop name
+              </button>
+              <button class="menu-item" id="install-btn" style="display:none" onclick="installApp()">
+                <span class="mi-ic">📲</span> Install app on this device
+              </button>
+              <button class="menu-item danger" onclick="logout()">
+                <span class="mi-ic">↩</span> Sign out
+              </button>
+            </div>
+          </div>
+        </header>
+
+    <!-- Settings modal -->
+    <div id="settings-overlay" class="overlay hidden" onclick="closeSettingsBackdrop(event)">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Shop settings</h3>
+          <button class="x-btn" onclick="closeSettings()">✕</button>
+        </div>
+
+        <label class="modal-label">Shop logo</label>
+        <div class="logo-preview-row">
+          <span id="settings-avatar" class="avatar xl">🔔</span>
+          <div class="logo-actions">
+            <button class="ghost-btn" onclick="document.getElementById('logo-file').click()">Upload photo</button>
+            <input id="logo-file" type="file" accept="image/*" class="hidden" onchange="handleUpload(event)" />
+            <span class="logo-hint">PNG or JPG, square works best</span>
+          </div>
+        </div>
+
+        <span class="choose-label">Or pick a design</span>
+        <div id="svg-choices" class="svg-grid"></div>
+
+        <span class="choose-label">Or an emoji</span>
+        <div id="emoji-choices" class="emoji-grid"></div>
+
+        <label class="modal-label">Shop name</label>
+        <input id="settings-name" type="text" placeholder="Shop name" />
+
+        <label class="modal-label">Owner name</label>
+        <input id="settings-owner" type="text" placeholder="Your name" />
+
+        <button class="btn-primary" onclick="saveSettings()">Save changes</button>
+        <p id="settings-msg" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- Edit stock modal -->
+    <div id="edit-overlay" class="overlay hidden" onclick="closeEditBackdrop(event)">
+      <div class="modal modal-sm">
+        <div class="modal-head">
+          <h3 id="edit-title">Edit item</h3>
+          <button class="x-btn" onclick="closeEdit()">✕</button>
+        </div>
+        <input type="hidden" id="edit-id" />
+
+        <label class="modal-label">Item name</label>
+        <input id="edit-name" type="text" />
+
+        <label class="modal-label">Quantity in stock</label>
+        <div class="qty-stepper">
+          <button class="step-btn" onclick="bumpQty(-1)">−</button>
+          <input id="edit-qty" type="number" min="0" />
+          <button class="step-btn" onclick="bumpQty(1)">+</button>
+        </div>
+
+        <label class="modal-label">Unit</label>
+        <select id="edit-unit">
+          <option value="pcs">pcs</option>
+          <option value="pkt">pkt</option>
+          <option value="kg">kg</option>
+          <option value="g">g</option>
+          <option value="ltr">ltr</option>
+          <option value="ml">ml</option>
+          <option value="dozen">dozen</option>
+          <option value="box">box</option>
+        </select>
+
+        <div class="edit-row">
+          <div class="edit-col">
+            <label class="modal-label">Price (₹)</label>
+            <input id="edit-price" type="number" min="0" step="0.01" />
+          </div>
+          <div class="edit-col">
+            <label class="modal-label">Alert when below</label>
+            <input id="edit-threshold" type="number" min="0" />
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="saveEdit()">Save changes</button>
+        <p id="edit-msg" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- New Order modal -->
+    <div id="order-overlay" class="overlay hidden" onclick="closeOrderBackdrop(event)">
+      <div class="modal modal-order">
+        <div class="modal-head">
+          <h3>New order</h3>
+          <button class="x-btn" onclick="closeOrder()">✕</button>
+        </div>
+
+        <input id="order-search" type="text" class="order-search" placeholder="Search products…" oninput="renderProductTiles()" />
+
+        <span id="tiles-label" class="choose-label">Top sellers</span>
+        <div id="product-tiles" class="tile-grid"></div>
+
+        <div class="cart-block">
+          <span class="choose-label">Items in this order</span>
+          <div id="cart-list" class="cart-list"></div>
+          <div id="cart-total" class="cart-total hidden">
+            <span>Order total</span>
+            <strong id="cart-total-val">₹0</strong>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="submitOrder()">Create order</button>
+        <button class="ghost-btn full" onclick="closeOrder()">Cancel</button>
+        <p id="order-msg" class="msg left"></p>
+      </div>
+    </div>
+
+    <main class="content">
+
+      <!-- OVERVIEW -->
+      <section id="view-dashboard" class="view">
+        <div class="view-head">
+          <h2>Overview</h2>
+          <p class="view-sub">A quick look at how your shop is doing today.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Items on shelf</span>
+            <span id="s-products" class="stat-val">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Stock value</span>
+            <span id="s-value" class="stat-val">&#8377;0</span>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-label">Money earned</span>
+            <span id="s-revenue" class="stat-val">&#8377;0</span>
+          </div>
+        </div>
+
+        <div class="panel alert">
+          <div class="panel-head">
+            <h3>Running low</h3>
+            <span class="panel-note">Buy these soon</span>
+          </div>
+          <div id="low-stock-list" class="mini-list"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Selling well</h3>
+              <span class="panel-note">Worth restocking</span>
+            </div>
+            <div id="best-list" class="mini-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Sitting idle</h3>
+              <span class="panel-note">Think before rebuying</span>
+            </div>
+            <div id="slow-list" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOCK -->
+      <section id="view-products" class="view hidden">
+        <div class="view-head">
+          <h2>Stock</h2>
+          <p class="view-sub">Everything on your shelves. Add new items here.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Add an item</h3></div>
+          <div class="add-grid">
+            <div class="field"><label>Item name</label><input id="p-name" type="text" placeholder="e.g. Parle-G" /></div>
+            <div class="field"><label>Quantity</label><input id="p-qty" type="number" placeholder="0" min="0" /></div>
+            <div class="field"><label>Unit</label>
+              <select id="p-unit">
+                <option value="pcs">pcs</option>
+                <option value="pkt">pkt</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="ltr">ltr</option>
+                <option value="ml">ml</option>
+                <option value="dozen">dozen</option>
+                <option value="box">box</option>
+              </select>
+            </div>
+            <div class="field"><label>Price (&#8377;)</label><input id="p-price" type="number" placeholder="0" min="0" step="0.01" /></div>
+            <div class="field"><label>Alert when below</label><input id="p-threshold" type="number" placeholder="5" min="0" value="5" /></div>
+            <button class="btn-primary compact" onclick="addProduct()">Add to shelf</button>
+          </div>
+          <p id="add-msg" class="msg left"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>On the shelves</h3></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Item</th><th>In stock</th><th>Price</th><th>Sold so far</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="products-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      </main>
+      </div><!-- /.main-col -->
+    </div><!-- /.layout -->
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
